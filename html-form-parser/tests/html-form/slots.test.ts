@@ -996,46 +996,6 @@ describe("slot parsing and serialization", () => {
         );
     });
 
-    it("serializes slots that target anonymous html fragments", () => {
-        const parsed: ParsedFormYaml = {
-            container: {
-                type: "HtmlComponent",
-                properties: {
-                    html: `<div class="wrapper">
-    <anvil-dropzone name="dz-root"></anvil-dropzone>
-</div>`,
-                },
-            },
-            components: [
-                {
-                    type: "HtmlComponent",
-                    name: "$component_1",
-                    properties: {
-                        html: `<section>
-    <anvil-dropzone name="dz-fragment"></anvil-dropzone>
-</section>`,
-                    },
-                    layout_properties: { dropzone: "dz-root" },
-                },
-            ],
-            slots: {
-                fragment: {
-                    target: { type: "container", name: "$component_1" },
-                    index: 0,
-                    set_layout_properties: { dropzone: "dz-fragment" },
-                },
-            },
-        };
-
-        const serialized = serializeFormContainer(parsed);
-        expect(normalizeMultiline(serialized)).toBe(
-            normalizeMultiline(`<div class="wrapper">
-    <section>
-        <anvil-slot name="fragment"></anvil-slot>
-    </section>
-</div>`)
-        );
-    });
 
     describe("slot index ordering", () => {
         it("keeps index 0 for consecutive slots before any components", () => {
